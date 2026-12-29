@@ -1,0 +1,32 @@
+TASK 04 — VALIDATION EVIDENCE
+Environment: local Python/pandas functional model; synthetic practice data only.
+Reconstructed Boolean baseline from the supplied 16-row truth table:
+  output = (NOT reset) AND enable AND input_a AND input_b
+All four control/data inputs are constrained to binary values {0,1}.
+
+T01 — Normal vector
+Input: reset=0, enable=1, input_a=1, input_b=1 (source case T08)
+Expected: 1
+Observed: 1
+Result: PASS — matches supplied expected_output.
+
+T02 — Missing-input vector (synthetic validation case)
+Input: reset=0, enable=1, input_a=1, input_b=blank
+Expected: flag incomplete input; do not evaluate or assert output.
+Observed: missing field detected; output marked invalid/not evaluated.
+Result: PASS — invalid vector is not silently coerced.
+
+T03 — Constraint violation (synthetic validation case)
+Input: reset=0, enable=1, input_a=2, input_b=1
+Expected: flag non-binary input; do not evaluate or assert output.
+Observed: value 2 rejected by binary-domain check; output marked invalid/not evaluated.
+Result: PASS — out-of-range vector is not silently coerced.
+
+Dataset sweep:
+16/16 supplied records match the reconstructed baseline.
+The complete per-row comparison is in simulation-results.csv.
+
+Evidence note:
+Waveform.png is a hand-constructed explanatory timing diagram for the documented model,
+not a waveform captured from an HDL simulator. The validation cases above are software
+functional checks, not transistor-level, gate-level, STA, FPGA, or silicon measurements.

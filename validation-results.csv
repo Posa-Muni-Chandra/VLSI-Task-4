@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,"Normal input (T08: reset=0, enable=1, a=1, b=1)",Output = 1,Observed output = 1,PASS,simulation-results.csv: T08; waveform.png: active cycle
+T02,Missing input (input_b is blank),Reject/flag incomplete vector; no output asserted,Observed: invalid input flagged; output not evaluated,PASS,validation-evidence.txt: T02; validation test log
+T03,Constraint violation (input_a=2; binary inputs required),Reject/flag out-of-range value; no output asserted,Observed: invalid input flagged; output not evaluated,PASS,validation-evidence.txt: T03; validation test log

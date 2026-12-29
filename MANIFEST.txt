@@ -1,0 +1,9 @@
+Task 04 submission contents
+- simulation-report.pdf: required report
+- simulation-results.csv: 16-row model output/comparison
+- validation-results.csv: 3 validation cases
+- validation-evidence.txt: evidence notes
+- waveform.png: illustrative waveform
+- README.md: setup, workflow, assumptions, limitations
+- simulate.py: reproduction script
+- original_*.csv: supplied original CSV copies
